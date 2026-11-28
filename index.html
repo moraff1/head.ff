@@ -4,12 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>HEAD FF | حساسيات فري فاير</title>
+<link rel="icon" href="https://cdn.imagetourls.com/uploads/tyImg/DFEjvs2X.jpg">
+<meta property="og:image" content="https://cdn.imagetourls.com/uploads/tyImg/DFEjvs2X.jpg">
 <!-- كود إعلانات Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1244676963759461"
      crossorigin="anonymous"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<script>if(/\/moramedia(\/(index\.html)?)?$/i.test(location.pathname))document.documentElement.classList.add('mm-direct')</script>
 <style>
 :root{--void:#0a0204;--panel:#150609;--edge:#3a0d14;--blood:#e5192b;--ember:#8c0d1a;--violet:#a855f7;--bone:#f8eaea;--mute:#b99a9d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
@@ -108,50 +111,74 @@ footer .own em{font-style:normal;color:var(--blood)}
 .vp i{width:68px;height:68px;border-radius:50%;background:linear-gradient(135deg,var(--blood),var(--ember));display:grid;place-items:center;box-shadow:0 0 30px rgba(229,25,43,.55)}
 .vp i::after{content:"";border-style:solid;border-width:11px 0 11px 18px;border-color:transparent transparent transparent #fff;margin-left:4px}
 
-/* ===== Giveaway ===== */
-.promo{display:block;width:100%;padding:0;margin:22px 0 0;border:2px solid var(--blood);border-radius:20px;overflow:hidden;cursor:pointer;background:#000;box-shadow:0 0 40px rgba(229,25,43,.4);transition:transform .15s}
-.promo:hover{transform:translateY(-2px)}
-.promo img{display:block;width:100%;height:auto}
-#pload{position:fixed;inset:0;z-index:90;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:var(--void)}
-#pload.on{display:flex}
-#draw,#pts{position:fixed;inset:0;z-index:80;display:none;overflow:auto;padding:20px;background:var(--void);background-image:radial-gradient(900px 500px at 85% -5%,#4a0a14 0%,transparent 60%),radial-gradient(700px 400px at 0% 40%,#2a0618 0%,transparent 60%)}
-#draw.on,#pts.on{display:block}
+/* ===== Mora Bot / Points ===== */
+#pts{position:fixed;inset:0;z-index:80;display:none;overflow:auto;padding:20px;background:var(--void);background-image:radial-gradient(900px 500px at 85% -5%,#4a0a14 0%,transparent 60%),radial-gradient(700px 400px at 0% 40%,#2a0618 0%,transparent 60%)}
+#pts.on{display:block}
 .dwrap{max-width:520px;margin:0 auto;padding:8px 0 40px}
 .dback{margin-bottom:14px}
-.dimg{display:block;width:100%;height:auto;border-radius:18px;border:2px solid var(--blood);margin-bottom:16px}
 .dwrap h2{font-size:1.6rem;justify-content:center;text-align:center;margin-bottom:10px}
-.rules{margin:0 0 18px;padding:0;list-style:none;color:var(--mute);font-size:.95rem}
-.rules li{padding:4px 0;display:flex;gap:8px}
-.rules li::before{content:"●";color:var(--blood);font-size:.6rem;margin-top:.55em}
-.dwrap input{width:100%;font:700 1rem 'Cairo',sans-serif;color:var(--bone);background:#0d0305;border:1.5px solid var(--edge);border-radius:10px;padding:12px 14px}
-.dwrap input:focus{border-color:var(--blood);outline:0}
-.dwrap input:read-only{opacity:.6}
-.dcount{display:flex;justify-content:space-between;font-weight:800;margin:6px 0 6px}
-.dcount b{color:var(--blood);font-size:1.15rem}
-.dots{display:flex;gap:6px;margin-bottom:18px}
-.dots i{flex:1;height:10px;border-radius:99px;background:#26080d;transition:.3s}
-.dots i.on{background:linear-gradient(90deg,var(--blood),var(--violet))}
-#dload{display:none;flex-direction:column;align-items:center;gap:12px;padding:18px 0}
-#dload.on{display:flex}
-.derr{color:#ff6b78;font-weight:700;min-height:1.5em;margin:0 0 8px;font-size:.92rem}
-.dok{display:none;text-align:center;padding:10px 0}
-.dok.on{display:block}
-.dok h3{font-size:1.5rem;margin:0 0 6px;color:#6ee7a0}
-.dok p{color:var(--mute);margin:0}
-.dform.off{display:none}
-
-/* ===== Mora Bot / Points ===== */
-.ptcard{display:flex;align-items:center;gap:16px;width:100%;font:inherit;color:var(--bone);text-align:start;cursor:pointer;transition:.15s}
-.ptcard:hover{transform:translateY(-3px);border-color:var(--blood);box-shadow:0 0 18px rgba(229,25,43,.35)}
-.ptcard img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:2px solid var(--blood);box-shadow:0 0 18px rgba(229,25,43,.5);flex:none}
-.ptcard b{display:block;font-size:1.3rem;font-weight:900}
-.ptcard span{color:var(--mute);font-size:.95rem}
+.ptcard{position:relative;overflow:hidden;display:flex;align-items:center;gap:24px;width:100%;min-height:170px;padding:30px 28px;font:inherit;color:var(--bone);text-align:start;cursor:pointer;border:1.5px solid var(--blood);border-radius:24px;background:radial-gradient(420px 220px at 100% 0%,rgba(229,25,43,.28),transparent 70%),radial-gradient(360px 200px at 0% 100%,rgba(168,85,247,.22),transparent 70%),var(--panel);box-shadow:0 0 34px rgba(229,25,43,.22);transition:.2s}
+.ptcard:hover{transform:translateY(-4px);box-shadow:0 0 50px rgba(229,25,43,.5)}
+.ptcard img{width:120px;height:120px;border-radius:50%;object-fit:cover;padding:3px;background:linear-gradient(140deg,var(--blood),var(--violet));box-shadow:0 0 30px rgba(229,25,43,.6);flex:none}
+.ptcard>div{flex:1;min-width:0}
+.ptcard b{display:block;font-size:1.7rem;font-weight:900;line-height:1.25;margin-bottom:6px}
+.ptcard span{color:var(--mute);font-size:1.05rem}
+.ptcard span span{color:var(--blood);font-weight:900}
+.ptcard::after{content:"←";flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:1.5rem;font-weight:900;color:#fff;background:linear-gradient(135deg,var(--blood),var(--ember));box-shadow:0 6px 20px rgba(229,25,43,.4);transition:transform .2s}
+.ptcard:hover::after{transform:translateX(-4px)}
+@media(max-width:520px){.ptcard{gap:16px;padding:22px 18px;min-height:150px}.ptcard img{width:96px;height:96px}.ptcard b{font-size:1.35rem}.ptcard::after{width:40px;height:40px;font-size:1.25rem}}
 .botimg{display:block;width:150px;height:150px;border-radius:50%;object-fit:cover;margin:0 auto 14px;border:3px solid var(--blood);box-shadow:0 0 40px rgba(229,25,43,.55)}
 .bal{text-align:center;margin:10px 0 18px}
 .bal b{display:block;font-size:3.4rem;font-weight:900;line-height:1.1;background:linear-gradient(90deg,var(--blood),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
 .bal span{color:var(--mute);font-weight:800}
 .cbar{height:8px;border-radius:99px;background:#26080d;overflow:hidden;margin:10px 0 0}
 .cbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blood),var(--violet))}
+
+/* ===== Generator lock (50 Mora Money) ===== */
+.glock{display:none}
+.gated{position:relative;overflow:hidden}
+.gated .glock{display:flex;position:absolute;inset:0;z-index:5;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:22px;background:rgba(10,2,4,.95);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.glock>svg{width:2.6rem;height:2.6rem;color:var(--blood)}
+.glock h3{margin:0;font-size:1.3rem}
+.glock p{margin:0;color:var(--mute);max-width:34ch}
+.glock>b{font-size:1.5rem;font-weight:900;color:var(--bone)}
+
+/* ===== Mora Media page (/MoraMedia) ===== */
+#mm{display:none;position:fixed;inset:0;z-index:120;overflow:auto;background:#000;color:#f4f4f4}
+#mm.on,html.mm-direct #mm{display:block}
+#mm :focus-visible{outline:2px solid #ff1f2d;outline-offset:3px}
+.mm-load{position:fixed;inset:0;z-index:5;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .7s ease,visibility .7s ease}
+.mm-load.done{opacity:0;visibility:hidden}
+.mm-llogo{width:112px;height:112px;border-radius:50%;object-fit:cover;border:2px solid #ff1f2d;box-shadow:0 0 0 6px #000,0 0 0 7px #b3000f,0 0 50px rgba(255,31,45,.45);animation:mmpulse 1.6s ease-in-out infinite}
+@keyframes mmpulse{50%{box-shadow:0 0 0 6px #000,0 0 0 7px #ff1f2d,0 0 80px rgba(255,31,45,.75)}}
+.mm-lname{font-size:1.5rem;font-weight:900;letter-spacing:.04em}
+.mm-lbar{width:min(280px,70vw);height:6px;border-radius:99px;background:#1a0000;overflow:hidden}
+.mm-lfill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#b3000f,#ff1f2d);box-shadow:0 0 16px #ff1f2d;position:relative;overflow:hidden}
+.mm-lfill::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:translateX(-100%);animation:mmshine 1s linear infinite}
+@keyframes mmshine{to{transform:translateX(100%)}}
+.mm-lpct{font-size:.95rem;font-weight:600;color:#8c8c8c;font-variant-numeric:tabular-nums}
+.mm-main{width:min(640px,100%);margin:0 auto;padding:24px 20px 28px;opacity:0;transform:translateY(10px);transition:opacity .8s ease .15s,transform .8s ease .15s}
+#mm.ready .mm-main{opacity:1;transform:none}
+.mm-back{font:700 .9rem 'Cairo',sans-serif;color:#8c8c8c;background:transparent;border:1.5px solid #2a0606;border-radius:10px;padding:7px 14px;cursor:pointer}
+.mm-back:hover{color:#f4f4f4;border-color:#ff1f2d}
+.mm-top{text-align:center;margin:18px 0 34px}
+.mm-logo{width:128px;height:128px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 18px;border:2px solid #ff1f2d;box-shadow:0 0 0 7px #000,0 0 0 8px #b3000f,0 0 60px rgba(255,31,45,.35)}
+.mm-title{margin:0;font-size:2.4rem;font-weight:900;line-height:1.1;display:block}
+.mm-title span{color:#ff1f2d}
+.mm-tag{margin:8px 0 0;color:#8c8c8c;font-size:1rem}
+.mm-list{display:flex;flex-direction:column;gap:12px;list-style:none;margin:0;padding:0}
+.mm-row{display:flex;align-items:center;gap:18px;min-height:104px;padding:22px;border:1.5px solid #3a0610;border-radius:22px;background:radial-gradient(320px 160px at 100% 0%,rgba(255,31,45,.2),transparent 70%),radial-gradient(280px 160px at 0% 100%,rgba(168,85,247,.14),transparent 70%),#0a0000;box-shadow:0 0 28px rgba(255,31,45,.12);transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+a.mm-row:hover,a.mm-row:focus-visible{transform:translateY(-3px);border-color:#ff1f2d;box-shadow:0 0 40px rgba(255,31,45,.4)}
+.mm-ico{flex:none;width:64px;height:64px;border-radius:18px;display:grid;place-items:center;font-size:1.6rem;color:#fff;background:linear-gradient(135deg,#ff1f2d,#8c0d1a);box-shadow:0 0 22px rgba(255,31,45,.45)}
+.mm-txt{flex:1;min-width:0}
+.mm-txt b{display:block;font-weight:900;font-size:1.3rem;line-height:1.3}
+.mm-txt small{display:block;color:#a0a0a0;font-size:1rem;overflow-wrap:anywhere}
+.mm-go{flex:none;color:#fff;font-weight:800;font-size:.95rem;padding:8px 18px;border-radius:99px;background:linear-gradient(135deg,#ff1f2d,#8c0d1a);box-shadow:0 6px 18px rgba(255,31,45,.35)}
+.mm-copy{flex:none;font:800 .95rem 'Cairo',sans-serif;cursor:pointer;color:#fff;background:transparent;border:1.5px solid #ff1f2d;border-radius:99px;padding:8px 20px;transition:background .2s,color .2s}
+.mm-copy:hover,.mm-copy.ok{background:#ff1f2d;color:#000}
+.mm-foot{margin-top:38px;text-align:center;color:#8c8c8c;font-size:.9rem;padding-top:20px;border-top:1px solid #2a0606}
+.mm-foot span{color:#ff1f2d}
+@media(max-width:420px){.mm-title{font-size:2rem}.mm-row{padding:16px 14px;gap:12px;min-height:92px}.mm-ico{width:54px;height:54px;font-size:1.4rem}.mm-txt b{font-size:1.15rem}}
 </style>
 </head>
 <body>
@@ -171,17 +198,23 @@ footer .own em{font-style:normal;color:var(--blood)}
 <symbol id="cart" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M1 2h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></symbol>
 <symbol id="chat" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-13.4 7.8L3 21l1.3-4.4A9 9 0 1 1 21 12z"/><path d="M9 9c0 3 3 6 6 6l1.5-1.5-2-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-2z"/></symbol>
 <symbol id="coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5h4a1.5 1.5 0 0 1 0 3h-3a1.5 1.5 0 0 0 0 3H15"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+<symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></symbol>
+<symbol id="yt" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/></symbol>
+<symbol id="tt" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></symbol>
+<symbol id="users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M21 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></symbol>
+<symbol id="flame" viewBox="0 0 24 24"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-4-1-6 1-10z"/></symbol>
+<symbol id="cube" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></symbol>
+<symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
 </svg>
 
 <header><div class="wrap nav">
-  <a class="brand" href="#top"><img src="https://cdn.phototourl.com/member/2026-11-11-5ede928d-2c18-41ff-8ac3-ea04d0331404.jpg" alt="HEAD FF"> HEAD FF</a>
-  <nav><a href="#video">شرح الموقع</a><a href="#gen">مولّد الحساسية</a><a href="#store">متجر Mora Store</a><a href="#points">تجميع نقاط</a><a href="#tips">نصائح</a></nav>
+  <a class="brand" href="#top"><img src="https://cdn.imagetourls.com/uploads/tyImg/DFEjvs2X.jpg" alt="HEAD FF"> HEAD FF</a>
+  <nav><a href="#video">شرح الموقع</a><a href="#gen">مولّد الحساسية</a><a href="#store">متجر Mora Store</a><a href="#points">تجميع نقاط</a><a href="#media">Mora Media</a><a href="#tips">نصائح</a></nav>
   <span class="mm-badge"><svg class="i"><use href="#coin"/></svg><span id="hbal">0</span> Mora Money</span>
 </div></header>
 
 <main id="top" class="wrap">
-  <button class="promo" id="promo" type="button" aria-label="سحب على 3000 جنيه"><img src="https://cdn.phototourl.com/member/2026-11-17-8345d914-e9ef-4f3c-a855-676e4b069f22.jpg" alt="سحب على 3000 جنيه مصري"></button>
-
   <div class="hero">
     <div>
       <h1>HEAD <span>FF</span></h1>
@@ -189,7 +222,7 @@ footer .own em{font-style:normal;color:var(--blood)}
       <a class="btn" href="#gen"><svg class="i"><use href="#target"/></svg> جهّز حساسيتك</a>
       <a class="btn ghost" href="#tips"><svg class="i"><use href="#bolt"/></svg> نصائح</a>
     </div>
-    <div class="logo-box"><img fetchpriority="high" decoding="async" src="https://cdn.phototourl.com/member/2026-11-11-5ede928d-2c18-41ff-8ac3-ea04d0331404.jpg" alt="HEAD FF"></div>
+    <div class="logo-box"><img fetchpriority="high" decoding="async" src="https://cdn.imagetourls.com/uploads/tyImg/DFEjvs2X.jpg" alt="HEAD FF"></div>
   </div>
 
   <section id="video">
@@ -219,7 +252,15 @@ footer .own em{font-style:normal;color:var(--blood)}
           </div></div>
         <button class="btn" id="copy" style="width:100%;justify-content:center"><svg class="i"><use href="#copy"/></svg> انسخ الحساسية</button>
       </div>
-      <div class="card">
+      <div class="card gated">
+        <div class="glock" id="glock" role="status">
+          <svg class="i"><use href="#lock"/></svg>
+          <h3 id="gtitle">مولّد الحساسية مقفول</h3>
+          <p id="gdesc"></p>
+          <b id="gnum"></b>
+          <div class="cbar" style="width:min(260px,80%)"><i id="gbar"></i></div>
+          <button class="btn" id="gpay" type="button"><svg class="i"><use href="#coin"/></svg> <span id="gpayt"></span></button>
+        </div>
         <div class="dpi" id="dpi"><svg class="i"><use href="#cpu"/></svg><span></span></div>
         <div class="loader" id="loader"><div class="spin"></div><b id="lmsg">جاري التحميل</b><div class="lbar"><i></i></div></div><div id="rows"></div>
         <p class="note"><svg class="i"><use href="#info"/></svg><span>الأرقام نقطة بداية. اختبرها في التدريب وعدّل 3 إلى 5 درجات حسب راحتك.</span></p>
@@ -253,6 +294,15 @@ footer .own em{font-style:normal;color:var(--blood)}
     </button>
   </section>
 
+  <section id="media">
+    <h2><svg class="i"><use href="#globe"/></svg> Mora Media</h2>
+    <p class="sub">كل حسابات Mora في مكان واحد.</p>
+    <button class="card ptcard" id="mmopen" type="button" aria-label="فتح صفحة Mora Media">
+      <img src="https://cdn.imagetourls.com/uploads/tyImg/DFEjvs2X.jpg" alt="Mora Media" loading="lazy">
+      <div><b>Mora Media</b><span>اضغط لفتح كل الحسابات</span></div>
+    </button>
+  </section>
+
   <section id="tips">
     <h2><svg class="i"><use href="#bolt"/></svg> نصائح سريعة</h2>
     <p class="sub">حاجات بسيطة بتفرق في دقة الإيم.</p>
@@ -267,15 +317,13 @@ footer .own em{font-style:normal;color:var(--blood)}
 
 <footer>
   <div class="wrap">
-    <img loading="lazy" decoding="async" src="https://cdn.phototourl.com/member/2026-11-11-5ede928d-2c18-41ff-8ac3-ea04d0331404.jpg" alt="HEAD FF">
+    <img loading="lazy" decoding="async" src="https://cdn.imagetourls.com/uploads/tyImg/DFEjvs2X.jpg" alt="HEAD FF">
     <p class="own">© 2027 HEAD FF. جميع الحقوق محفوظة لـ <em>MORA FF</em></p>
     <p>الموقع ملك لـ MORA FF ولا يجوز نسخه أو إعادة نشره بدون إذن.</p>
     <p>موقع غير رسمي وغير تابع لشركة Garena.</p>
   </div>
 </footer>
 <div id="toast" role="status"></div>
-
-<div id="pload"><div class="spin"></div><b id="plmsg">جاري التحميل</b><div class="lbar"><i></i></div></div>
 
 <div id="pts" role="dialog" aria-modal="true" aria-label="تجميع نقاط Mora Bot">
   <div class="dwrap">
@@ -289,33 +337,58 @@ footer .own em{font-style:normal;color:var(--blood)}
   </div>
 </div>
 
-<div id="draw" role="dialog" aria-modal="true" aria-label="سحب 3000 جنيه">
-  <div class="dwrap">
-    <button class="out dback" id="dback" type="button">← رجوع للموقع</button>
-    <img class="dimg" src="https://cdn.phototourl.com/member/2026-11-17-8345d914-e9ef-4f3c-a855-676e4b069f22.jpg" alt="سحب على 3000 جنيه مصري">
-    <h2><svg class="i"><use href="#gem"/></svg> سحب 3000 جنيه فودافون كاش</h2>
-    <ul class="rules">
-      <li>السحب احتفال بافتتاح الموقع، والجايزة 3000 جنيه مصري عن طريق فودافون كاش.</li>
-      <li>شرط الدخول: ابعت رسالة السحب لـ 7 من أصحابك على واتساب (كل رقم مرة واحدة بس).</li>
-      <li>بعد ما تكمّل الـ 7 بيتسجل اسمك ورقمك في السحب.</li>
-      <li>هيتم اختيار فايز واحد من المشاركين، والجايزة بتتحول على رقمك فودافون كاش.</li>
+<div id="mm" dir="ltr" lang="en" role="dialog" aria-modal="true" aria-label="Mora Media">
+  <div class="mm-load" id="mmload" role="status" aria-label="Loading">
+    <img class="mm-llogo" src="https://cdn.imagetourls.com/uploads/tyImg/DFEjvs2X.jpg" alt="">
+    <div class="mm-lname">Mora Media</div>
+    <div class="mm-lbar"><div class="mm-lfill" id="mmfill"></div></div>
+    <div class="mm-lpct" id="mmpct">0%</div>
+  </div>
+  <div class="mm-main">
+    <button class="mm-back" id="mmback" type="button">← Back to site</button>
+    <div class="mm-top">
+      <img class="mm-logo" src="https://cdn.imagetourls.com/uploads/tyImg/DFEjvs2X.jpg" alt="Mora Media logo">
+      <span class="mm-title">Mora <span>Media</span></span>
+      <p class="mm-tag">All my accounts in one place</p>
+    </div>
+    <ul class="mm-list">
+      <li><a class="mm-row" href="https://youtube.com/@moraff.1" target="_blank" rel="noopener">
+        <span class="mm-ico"><svg class="i"><use href="#yt"/></svg></span>
+        <span class="mm-txt"><b>YouTube</b><small>@moraff.1</small></span>
+        <span class="mm-go">Open</span>
+      </a></li>
+      <li><a class="mm-row" href="https://www.tiktok.com/@moraff.1" target="_blank" rel="noopener">
+        <span class="mm-ico"><svg class="i"><use href="#tt"/></svg></span>
+        <span class="mm-txt"><b>TikTok</b><small>@moraff.1</small></span>
+        <span class="mm-go">Open</span>
+      </a></li>
+      <li><a class="mm-row" href="https://headff.opik.net" target="_blank" rel="noopener">
+        <span class="mm-ico"><svg class="i"><use href="#globe"/></svg></span>
+        <span class="mm-txt"><b>Website</b><small>headff.opik.net</small></span>
+        <span class="mm-go">Visit</span>
+      </a></li>
+      <li><a class="mm-row" href="https://discord.gg/Hp8cqWsJ" target="_blank" rel="noopener">
+        <span class="mm-ico"><svg class="i"><use href="#users"/></svg></span>
+        <span class="mm-txt"><b>Discord</b><small>Join the server</small></span>
+        <span class="mm-go">Join</span>
+      </a></li>
+      <li><div class="mm-row">
+        <span class="mm-ico"><svg class="i"><use href="#flame"/></svg></span>
+        <span class="mm-txt"><b>Free Fire</b><small>ID: 13717318058</small></span>
+        <button class="mm-copy" data-copy="13717318058" type="button">Copy</button>
+      </div></li>
+      <li><div class="mm-row">
+        <span class="mm-ico"><svg class="i"><use href="#cube"/></svg></span>
+        <span class="mm-txt"><b>Minecraft</b><small>MoraTube7</small></span>
+        <button class="mm-copy" data-copy="MoraTube7" type="button">Copy</button>
+      </div></li>
+      <li><a class="mm-row" href="mailto:omar.more072@gmail.com">
+        <span class="mm-ico"><svg class="i"><use href="#mail"/></svg></span>
+        <span class="mm-txt"><b>Contact &amp; Ads</b><small>omar.more072@gmail.com</small></span>
+        <span class="mm-go">Email</span>
+      </a></li>
     </ul>
-
-    <div class="dform" id="dform">
-      <div class="field"><label for="dn">اسمك</label><input id="dn" type="text" autocomplete="name" placeholder="الاسم"></div>
-      <div class="field"><label for="dp">رقمك (فودافون كاش / واتساب)</label><input id="dp" type="tel" dir="ltr" inputmode="numeric" autocomplete="tel" placeholder="01012345678"></div>
-      <div class="dcount"><span>الأصحاب اللي بعتلهم</span><b id="dc">0 من 7</b></div>
-      <div class="dots" id="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      <p class="derr" id="derr" role="alert"></p>
-      <div id="dload"><div class="spin"></div><b id="dlmsg">جاري التحميل</b><div class="lbar"><i></i></div></div>
-      <button class="btn wa" id="dgo" type="button" style="width:100%;justify-content:center"><svg class="i"><use href="#chat"/></svg> افتح واتساب واختار صاحبك</button>
-      <p class="note"><svg class="i"><use href="#info"/></svg><span>اضغط الزرار وهيفتح واتساب على طول، اختار صاحبك وابعت الرسالة. كرر ده 7 مرات، وبعدها اكتب اسمك ورقمك واضغط سجّلني في السحب.</span></p>
-    </div>
-
-    <div class="dok" id="dok">
-      <h3>تم تسجيلك في السحب</h3>
-      <p id="dokmsg">هيتم الإعلان عن الفايز على الموقع. بالتوفيق!</p>
-    </div>
+    <div class="mm-foot">&copy; 2027 <span>Mora Media</span>. All rights reserved.</div>
   </div>
 </div>
 
@@ -378,11 +451,11 @@ function render(){
 let tk=0;
 function run(){
   const my=++tk,card=rows.closest('.card'),cb=document.getElementById('copy'),bar=document.querySelector('.lbar i'),lm=document.getElementById('lmsg'),m=['جاري تحليل الجهاز','جاري ضبط الحساسية','جاري تجهيز الأرقام'];
-  card.classList.add('loading');cb.disabled=true;let p=0;bar.style.width='0';lm.textContent=m[0];
+  card.classList.add('loading');applyGate();cb.disabled=true;let p=0;bar.style.width='0';lm.textContent=m[0];
   const iv=setInterval(()=>{
     if(my!==tk){clearInterval(iv);return}
     p+=10;bar.style.width=Math.min(p,100)+'%';lm.textContent=m[Math.min(2,Math.floor(p/34))];
-    if(p>=100){clearInterval(iv);card.classList.remove('loading');cb.disabled=false;render()}
+    if(p>=100){clearInterval(iv);card.classList.remove('loading');cb.disabled=locked();render()}
   },60);
 }
 document.querySelectorAll('.seg[data-k="st"]').forEach(g=>g.addEventListener('click',e=>{
@@ -392,11 +465,38 @@ document.querySelectorAll('.seg[data-k="st"]').forEach(g=>g.addEventListener('cl
 }));
 function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('on');setTimeout(()=>el.classList.remove('on'),1800)}
 document.getElementById('copy').addEventListener('click',async()=>{
+  if(locked()){toast('افتح الحساسية الأول');return}
   const v=vals();
   const txt='HEAD FF | MORA FF\n'+N.map((n,i)=>n+': '+v[i]).join('\n')+'\n'+dpi();
   try{await navigator.clipboard.writeText(txt);toast('تم نسخ الحساسية')}
   catch(e){const t=document.createElement('textarea');t.value=txt;document.body.appendChild(t);t.select();try{document.execCommand('copy');toast('تم نسخ الحساسية')}catch(_){toast('تعذّر النسخ')}t.remove()}
 });
+/* قفل المولّد: 50 عملة للفتح الأول، و10 عملات عند تغيير نوع التليفون */
+const COST_FIRST=50,COST_CHANGE=10;
+let mmBal=0,paidDev='';
+try{mmBal=parseInt(localStorage.getItem('hff_mm'),10)||0;paidDev=localStorage.getItem('hff_dev')||''}catch(_){}
+const gcost=()=>paidDev?COST_CHANGE:COST_FIRST;
+function locked(){return S.dev!==paidDev}
+function applyGate(){
+  const c=rows.closest('.card'),l=locked(),cost=gcost(),ok=mmBal>=cost,$g=id=>document.getElementById(id);
+  c.classList.toggle('gated',l);
+  $g('copy').disabled=l||c.classList.contains('loading');
+  $g('gtitle').textContent=paidDev?'غيّرت نوع التليفون':'مولّد الحساسية مقفول';
+  $g('gdesc').textContent=(paidDev?'فتح حساسية تليفون جديد بيتكلف ':'فتح الحساسية بيتكلف ')+cost+' عملة Mora Money. العملات بتتسحب من رصيدك لما تدفع.';
+  $g('gnum').textContent='رصيدك: '+mmBal+' / '+cost;
+  $g('gbar').style.width=Math.min(100,mmBal/cost*100)+'%';
+  $g('gpayt').textContent=ok?'ادفع '+cost+' عملة وافتح':'اجمع عملات (ناقصك '+(cost-mmBal)+')';
+}
+window.hffGate=n=>{mmBal=n;applyGate()};
+document.getElementById('gpay').addEventListener('click',()=>{
+  const cost=gcost();
+  if(mmBal<cost){document.getElementById('ptopen').click();return}
+  if(!window.hffSpend||!window.hffSpend(cost))return;
+  paidDev=S.dev;try{localStorage.setItem('hff_dev',paidDev)}catch(_){}
+  toast('تم سحب '+cost+' عملة وفتح الحساسية');
+  applyGate();run();
+});
+applyGate();
 buildSelect();run();
 </script>
 
@@ -444,8 +544,9 @@ buildSelect();run();
   let n=0;
   try{n=parseInt(localStorage.getItem(KEY),10)||0}catch(_){}
   const fm=v=>v.toLocaleString('en-US');
-  function paint(){['hbal','sbal','pbal'].forEach(id=>$(id).textContent=fm(n))}
+  function paint(){['hbal','sbal','pbal'].forEach(id=>$(id).textContent=fm(n));if(window.hffGate)window.hffGate(n)}
   paint();
+  window.hffSpend=c=>{if(n<c)return false;n-=c;try{localStorage.setItem(KEY,String(n))}catch(_){}paint();return true};
   const P=$('pts'),B=$('pbtn'),T=$('pbt'),BAR=$('pbar');
   $('ptopen').addEventListener('click',()=>{P.classList.add('on');document.body.style.overflow='hidden';P.scrollTop=0});
   $('pback').addEventListener('click',()=>{P.classList.remove('on');document.body.style.overflow=''});
@@ -467,78 +568,61 @@ buildSelect();run();
 </script>
 
 <script>
-/* Giveaway */
+/* Mora Media page: opens from the site or directly at /MoraMedia */
 (function(){
   const $=id=>document.getElementById(id);
-  const MSG='انضم الى سحب على 3000 جنيه مصري عن طريق فودافون كاش 💵\nhttps://headff.opik.net';
-  const NEED=7;
-  const D=$('draw'),PL=$('pload'),DL=$('dload'),GO=$('dgo'),ER=$('derr');
-  const fix=v=>{v=v.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g,'');if(v.length===12&&v.slice(0,2)==='20')v='0'+v.slice(2);return v};
-  const eg=v=>/^01[0125]\d{8}$/.test(v);
-  let friends=[],busy=false,pending=false,done=false;
-  try{if(localStorage.getItem('hff_draw')==='1')done=true}catch(_){}
-  function paint(){
-    $('dc').textContent=friends.length+' من '+NEED;
-    [...$('dots').children].forEach((d,i)=>d.classList.toggle('on',i<friends.length));
-  }
-  function showDone(msg){
-    $('dform').classList.add('off');$('dok').classList.add('on');
-    if(msg)$('dokmsg').textContent=msg;
-  }
-  function progress(bar,lm,msgs,cb){
-    let p=0;bar.style.width='0';lm.textContent=msgs[0];
-    const iv=setInterval(()=>{p+=10;bar.style.width=p+'%';lm.textContent=msgs[Math.min(msgs.length-1,Math.floor(p/(100/msgs.length)))];if(p>=100){clearInterval(iv);cb()}},70);
-  }
-  function openDraw(){D.classList.add('on');document.body.style.overflow='hidden';D.scrollTop=0;if(done)showDone('انت مسجل في السحب بالفعل. هيتم الإعلان عن الفايز على الموقع.')}
-  $('promo').addEventListener('click',()=>{
-    PL.classList.add('on');document.body.style.overflow='hidden';
-    progress(PL.querySelector('.lbar i'),$('plmsg'),['جاري التحميل','جاري تجهيز صفحة السحب','تقريبا خلصنا'],()=>{PL.classList.remove('on');openDraw()});
-  });
-  $('dback').addEventListener('click',()=>{D.classList.remove('on');document.body.style.overflow=''});
-  async function save(){
-    const name=$('dn').value.trim(),phone=fix($('dp').value);
-    DL.classList.add('on');GO.style.display='none';
-    progress(DL.querySelector('.lbar i'),$('dlmsg'),['جاري تسجيلك في السحب','جاري حفظ بياناتك'],async()=>{
-      let r;
-      try{r=await window.hffSave({name,phone})}catch(e){r='fail'}
-      DL.classList.remove('on');
-      if(r==='ok'){done=true;try{localStorage.setItem('hff_draw','1')}catch(_){}showDone('هيتم الإعلان عن الفايز على الموقع. بالتوفيق!')}
-      else if(r==='exists'){done=true;try{localStorage.setItem('hff_draw','1')}catch(_){}showDone('الرقم ده مسجل في السحب قبل كده.')}
-      else{pending=true;GO.style.display='';GO.lastChild.textContent=' حاول الحفظ تاني';ER.textContent='تعذّر حفظ بياناتك، تأكد من الإنترنت وحاول تاني.'}
-      busy=false;GO.disabled=false;
+  const mm=$('mm'),ld=$('mmload'),fill=$('mmfill'),pct=$('mmpct');
+  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const DUR=reduce?600:2600;
+  const m=location.pathname.match(/^(.*\/)moramedia(?:\/(?:index\.html)?)?$/i);
+  const dir=m?m[1]:location.pathname.replace(/[^\/]*$/,'');
+  const url=dir+'MoraMedia';
+  const isMM=()=>/\/moramedia(?:\/(?:index\.html)?)?$/i.test(location.pathname);
+  let direct=!!m,pushed=false,tkn=0;
+  const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+  function load(){
+    const my=++tkn;let st=null;
+    mm.classList.remove('ready');ld.classList.remove('done');
+    fill.style.width='0';pct.textContent='0%';
+    requestAnimationFrame(function step(ts){
+      if(my!==tkn)return;
+      if(st===null)st=ts;
+      const t=Math.min((ts-st)/DUR,1),v=Math.round(ease(t)*100);
+      fill.style.width=v+'%';pct.textContent=v+'%';
+      if(t<1){requestAnimationFrame(step)}
+      else setTimeout(()=>{if(my!==tkn)return;ld.classList.add('done');mm.classList.add('ready')},250);
     });
   }
-  function tryReg(){
-    const name=$('dn').value.trim(),phone=fix($('dp').value);
-    if(name.length<3){ER.textContent='خلصت الـ 7! اكتب اسمك (3 حروف على الأقل) واضغط سجّلني في السحب';return}
-    if(!eg(phone)){ER.textContent='اكتب رقمك مصري صحيح (مثال: 01012345678) واضغط سجّلني في السحب';return}
-    busy=true;GO.disabled=true;$('dn').readOnly=true;$('dp').readOnly=true;save();
+  function open(push){
+    mm.classList.add('on');document.body.style.overflow='hidden';mm.scrollTop=0;
+    if(push&&!direct){try{history.pushState({mm:1},'',url);pushed=true}catch(_){}}
+    load();
   }
-  GO.addEventListener('click',()=>{
-    if(busy)return;ER.textContent='';
-    if(pending){pending=false;busy=true;GO.disabled=true;save();return}
-    if(friends.length>=NEED){tryReg();return}
-    window.open('https://wa.me/?text='+encodeURIComponent(MSG),'_blank');
-    friends.push(friends.length+1);paint();
-    if(friends.length>=NEED){GO.lastChild.textContent=' سجّلني في السحب';tryReg()}
-    else toast('تم تسجيل '+friends.length+' من '+NEED);
+  function close(){
+    tkn++;
+    mm.classList.remove('on');document.documentElement.classList.remove('mm-direct');
+    document.body.style.overflow='';
+  }
+  $('mmopen').addEventListener('click',()=>open(true));
+  $('mmback').addEventListener('click',()=>{
+    if(pushed){pushed=false;history.back();return}
+    close();
+    if(direct){direct=false;try{history.replaceState(null,'',dir)}catch(_){}}
   });
-  paint();
+  window.addEventListener('popstate',()=>{
+    const on=isMM(),isOpen=mm.classList.contains('on');
+    if(on&&!isOpen){direct=false;pushed=true;open(false)}
+    else if(!on&&isOpen){pushed=false;close()}
+  });
+  mm.addEventListener('click',e=>{
+    const b=e.target.closest('.mm-copy');if(!b)return;
+    const val=b.dataset.copy;
+    const ok=()=>{b.textContent='Copied';b.classList.add('ok');setTimeout(()=>{b.textContent='Copy';b.classList.remove('ok')},1600)};
+    const fb=()=>{const t=document.createElement('textarea');t.value=val;t.style.cssText='position:fixed;opacity:0';document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(_){}t.remove();ok()};
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(val).then(ok,fb)}else{fb()}
+  });
+  if(m)open(false);
 })();
-</script>
-
-<script type="module">
-/* Firebase (Firestore فقط، للسحب) */
-import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-const app=initializeApp({apiKey:"AIzaSyCqmYEP3b-fY76K7p7o77sMpSGz9nJqpII",authDomain:"head-ff-bc164.firebaseapp.com",projectId:"head-ff-bc164",storageBucket:"head-ff-bc164.firebasestorage.app",messagingSenderId:"723341221191",appId:"1:723341221191:web:bbdac0e26b301872a8c062",measurementId:"G-SK9XJ4N30Y"});
-setTimeout(()=>import("https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js").then(m=>m.getAnalytics(app)).catch(()=>{}),4000);
-window.hffSave=async r=>{
-  const m=await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js");
-  const db=m.getFirestore(app),ref=m.doc(db,'draw',r.phone);
-  const s=await m.getDoc(ref);if(s.exists())return'exists';
-  await m.setDoc(ref,{name:r.name,phone:r.phone,shares:7,uid:null,email:null,at:m.serverTimestamp()});
-  return'ok';
-};
 </script>
 
 <script>
