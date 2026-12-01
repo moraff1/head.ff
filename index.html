@@ -124,6 +124,17 @@ footer .own em{font-style:normal;color:var(--blood)}
 .cbar{height:8px;border-radius:99px;background:#26080d;overflow:hidden;margin:10px 0 0}
 .cbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blood),var(--violet))}
 
+/* ===== 2s Coin Collector Modal (#pts) ===== */
+#pts{position:fixed;inset:0;z-index:110;display:none;overflow:auto;padding:20px;background:var(--void);background-image:radial-gradient(900px 500px at 85% -5%,#4a0a14 0%,transparent 60%),radial-gradient(700px 400px at 0% 40%,#2a0618 0%,transparent 60%)}
+#pts.on{display:block}
+.dwrap{max-width:520px;margin:0 auto;padding:8px 0 40px}
+.dback{margin-bottom:14px}
+.dwrap h2{font-size:1.6rem;justify-content:center;text-align:center;margin-bottom:10px}
+.botimg{display:block;width:150px;height:150px;border-radius:50%;object-fit:cover;margin:0 auto 14px;border:3px solid var(--blood);box-shadow:0 0 40px rgba(229,25,43,.55)}
+.bal{text-align:center;margin:10px 0 18px}
+.bal b{display:block;font-size:3.4rem;font-weight:900;line-height:1.1;background:linear-gradient(90deg,var(--blood),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.bal span{color:var(--mute);font-weight:800}
+
 /* ===== Generator lock (50 Mora Money) ===== */
 .glock{display:none}
 .gated{position:relative;overflow:hidden}
@@ -306,6 +317,18 @@ a.mm-row:hover,a.mm-row:focus-visible{transform:translateY(-3px);border-color:#f
 </footer>
 <div id="toast" role="status"></div>
 
+<div id="pts" role="dialog" aria-modal="true" aria-label="تجميع عملات كل ثانيتين">
+  <div class="dwrap">
+    <button class="out dback" id="pback" type="button">← رجوع للحساسية</button>
+    <img class="botimg" src="https://cdn.imagetourls.com/uploads/tyImg/DFEjvs2X.jpg" alt="Mora Money">
+    <h2><svg class="i"><use href="#coin"/></svg> تجميع عملات Mora Money</h2>
+    <div class="bal"><b id="pbal">0</b><span>Mora Money</span></div>
+    <button class="btn" id="pbtn" type="button" style="width:100%;justify-content:center"><svg class="i"><use href="#coin"/></svg> <span id="pbt">اضغط لجمع عملة</span></button>
+    <div class="cbar"><i id="pbar"></i></div>
+    <p class="note"><svg class="i"><use href="#info"/></svg><span>كل ضغطة بتديك 1 عملة، وفيه انتظار ثانيتين بين كل ضغطة والتانية.</span></p>
+  </div>
+</div>
+
 <div id="mm" dir="ltr" lang="en" role="dialog" aria-modal="true" aria-label="Mora Media">
   <div class="mm-load" id="mmload" role="status" aria-label="Loading">
     <img class="mm-llogo" src="https://cdn.imagetourls.com/uploads/tyImg/DFEjvs2X.jpg" alt="">
@@ -442,15 +465,16 @@ document.getElementById('copy').addEventListener('click',async()=>{
 });
 
 /* نظام رصيد الحساسية (50 عملة للفتح الأول، و10 عملات عند تغيير نوع التليفون) */
-const COST_FIRST=50,COST_CHANGE=10,KEY='hff_mm';
+const COST_FIRST=50,COST_CHANGE=10,KEY='hff_mm',WAIT=2000;
 let mmBal=0,paidDev='';
 try{mmBal=parseInt(localStorage.getItem(KEY),10)||0;paidDev=localStorage.getItem('hff_dev')||''}catch(_){}
 const gcost=()=>paidDev?COST_CHANGE:COST_FIRST;
 function locked(){return S.dev!==paidDev}
 function paintBal(){
   const fm=v=>v.toLocaleString('en-US');
-  const hb=document.getElementById('hbal');
+  const hb=document.getElementById('hbal'),pb=document.getElementById('pbal');
   if(hb)hb.textContent=fm(mmBal);
+  if(pb)pb.textContent=fm(mmBal);
 }
 function applyGate(){
   const c=rows.closest('.card'),l=locked(),cost=gcost(),ok=mmBal>=cost,$g=id=>document.getElementById(id);
@@ -461,11 +485,44 @@ function applyGate(){
   $g('gdesc').textContent=(paidDev?'فتح حساسية تليفون جديد بيتكلف ':'فتح الحساسية بيتكلف ')+cost+' عملة Mora Money. العملات بتتسحب من رصيدك لما تدفع.';
   $g('gnum').textContent='رصيدك: '+mmBal+' / '+cost;
   $g('gbar').style.width=Math.min(100,mmBal/cost*100)+'%';
-  $g('gpayt').textContent=ok?'ادفع '+cost+' عملة وافتح':'رصيدك غير كافٍ (ناقصك '+(cost-mmBal)+')';
+  $g('gpayt').textContent=ok?'ادفع '+cost+' عملة وافتح':'اجمع عملات لفتح الحساسية ('+mmBal+'/'+cost+')';
 }
+const ptsModal=document.getElementById('pts'),pBtn=document.getElementById('pbtn'),pBt=document.getElementById('pbt'),pBar=document.getElementById('pbar');
+function openCollector(){
+  ptsModal.classList.add('on');
+  document.body.style.overflow='hidden';
+  ptsModal.scrollTop=0;
+  paintBal();
+}
+function closeCollector(){
+  ptsModal.classList.remove('on');
+  document.body.style.overflow='';
+  applyGate();
+}
+document.getElementById('pback').addEventListener('click',closeCollector);
+pBtn.addEventListener('click',()=>{
+  if(pBtn.disabled)return;
+  mmBal++;
+  try{localStorage.setItem(KEY,String(mmBal))}catch(_){}
+  paintBal();
+  applyGate();
+  pBtn.disabled=true;
+  pBar.style.transition='none';pBar.style.width='0';void pBar.offsetWidth;
+  pBar.style.transition='width '+WAIT+'ms linear';pBar.style.width='100%';
+  let left=WAIT/1000;
+  pBt.textContent='+1 عملة · استنى '+left+' ثانية';
+  const iv=setInterval(()=>{
+    left--;
+    if(left>0){pBt.textContent='+1 عملة · استنى '+left+' ثانية';return}
+    clearInterval(iv);
+    pBtn.disabled=false;
+    pBt.textContent='اضغط لجمع عملة';
+    pBar.style.transition='none';pBar.style.width='0';
+  },1000);
+});
 document.getElementById('gpay').addEventListener('click',()=>{
   const cost=gcost();
-  if(mmBal<cost){toast('رصيدك غير كافٍ لفتح الحساسية');return}
+  if(mmBal<cost){openCollector();return}
   mmBal-=cost;
   try{localStorage.setItem(KEY,String(mmBal))}catch(_){}
   paidDev=S.dev;
