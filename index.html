@@ -111,26 +111,16 @@ footer .own em{font-style:normal;color:var(--blood)}
 .vp i{width:68px;height:68px;border-radius:50%;background:linear-gradient(135deg,var(--blood),var(--ember));display:grid;place-items:center;box-shadow:0 0 30px rgba(229,25,43,.55)}
 .vp i::after{content:"";border-style:solid;border-width:11px 0 11px 18px;border-color:transparent transparent transparent #fff;margin-left:4px}
 
-/* ===== Mora Bot / Points ===== */
-#pts{position:fixed;inset:0;z-index:80;display:none;overflow:auto;padding:20px;background:var(--void);background-image:radial-gradient(900px 500px at 85% -5%,#4a0a14 0%,transparent 60%),radial-gradient(700px 400px at 0% 40%,#2a0618 0%,transparent 60%)}
-#pts.on{display:block}
-.dwrap{max-width:520px;margin:0 auto;padding:8px 0 40px}
-.dback{margin-bottom:14px}
-.dwrap h2{font-size:1.6rem;justify-content:center;text-align:center;margin-bottom:10px}
+/* ===== Mora Media Card ===== */
 .ptcard{position:relative;overflow:hidden;display:flex;align-items:center;gap:24px;width:100%;min-height:170px;padding:30px 28px;font:inherit;color:var(--bone);text-align:start;cursor:pointer;border:1.5px solid var(--blood);border-radius:24px;background:radial-gradient(420px 220px at 100% 0%,rgba(229,25,43,.28),transparent 70%),radial-gradient(360px 200px at 0% 100%,rgba(168,85,247,.22),transparent 70%),var(--panel);box-shadow:0 0 34px rgba(229,25,43,.22);transition:.2s}
 .ptcard:hover{transform:translateY(-4px);box-shadow:0 0 50px rgba(229,25,43,.5)}
 .ptcard img{width:120px;height:120px;border-radius:50%;object-fit:cover;padding:3px;background:linear-gradient(140deg,var(--blood),var(--violet));box-shadow:0 0 30px rgba(229,25,43,.6);flex:none}
 .ptcard>div{flex:1;min-width:0}
 .ptcard b{display:block;font-size:1.7rem;font-weight:900;line-height:1.25;margin-bottom:6px}
 .ptcard span{color:var(--mute);font-size:1.05rem}
-.ptcard span span{color:var(--blood);font-weight:900}
 .ptcard::after{content:"←";flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:1.5rem;font-weight:900;color:#fff;background:linear-gradient(135deg,var(--blood),var(--ember));box-shadow:0 6px 20px rgba(229,25,43,.4);transition:transform .2s}
 .ptcard:hover::after{transform:translateX(-4px)}
 @media(max-width:520px){.ptcard{gap:16px;padding:22px 18px;min-height:150px}.ptcard img{width:96px;height:96px}.ptcard b{font-size:1.35rem}.ptcard::after{width:40px;height:40px;font-size:1.25rem}}
-.botimg{display:block;width:150px;height:150px;border-radius:50%;object-fit:cover;margin:0 auto 14px;border:3px solid var(--blood);box-shadow:0 0 40px rgba(229,25,43,.55)}
-.bal{text-align:center;margin:10px 0 18px}
-.bal b{display:block;font-size:3.4rem;font-weight:900;line-height:1.1;background:linear-gradient(90deg,var(--blood),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
-.bal span{color:var(--mute);font-weight:800}
 .cbar{height:8px;border-radius:99px;background:#26080d;overflow:hidden;margin:10px 0 0}
 .cbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blood),var(--violet))}
 
@@ -210,7 +200,7 @@ a.mm-row:hover,a.mm-row:focus-visible{transform:translateY(-3px);border-color:#f
 
 <header><div class="wrap nav">
   <a class="brand" href="#top"><img src="https://cdn.imagetourls.com/uploads/tyImg/DFEjvs2X.jpg" alt="HEAD FF"> HEAD FF</a>
-  <nav><a href="#video">شرح الموقع</a><a href="#gen">مولّد الحساسية</a><a href="#store">متجر Mora Store</a><a href="#points">تجميع نقاط</a><a href="#media">Mora Media</a><a href="#tips">نصائح</a></nav>
+  <nav><a href="#media">Mora Media</a><a href="#video">شرح الموقع</a><a href="#gen">مولّد الحساسية</a><a href="#store">متجر Mora Store</a><a href="#tips">نصائح</a></nav>
   <span class="mm-badge"><svg class="i"><use href="#coin"/></svg><span id="hbal">0</span> Mora Money</span>
 </div></header>
 
@@ -224,6 +214,15 @@ a.mm-row:hover,a.mm-row:focus-visible{transform:translateY(-3px);border-color:#f
     </div>
     <div class="logo-box"><img fetchpriority="high" decoding="async" src="https://cdn.imagetourls.com/uploads/tyImg/DFEjvs2X.jpg" alt="HEAD FF"></div>
   </div>
+
+  <section id="media">
+    <h2><svg class="i"><use href="#globe"/></svg> Mora Media</h2>
+    <p class="sub">كل حسابات Mora في مكان واحد.</p>
+    <button class="card ptcard" id="mmopen" type="button" aria-label="فتح صفحة Mora Media">
+      <img src="https://cdn.imagetourls.com/uploads/tyImg/DFEjvs2X.jpg" alt="Mora Media" loading="lazy">
+      <div><b>Mora Media</b><span>اضغط لفتح كل الحسابات</span></div>
+    </button>
+  </section>
 
   <section id="video">
     <h2><svg class="i"><use href="#bolt"/></svg> شرح الموقع</h2>
@@ -285,24 +284,6 @@ a.mm-row:hover,a.mm-row:focus-visible{transform:translateY(-3px);border-color:#f
     </div>
   </section>
 
-  <section id="points">
-    <h2><svg class="i"><use href="#coin"/></svg> تجميع نقاط</h2>
-    <p class="sub">اضغط على Mora Bot وابدأ اجمع عملات Mora Money.</p>
-    <button class="card ptcard" id="ptopen" type="button" aria-label="تجميع نقاط Mora Bot">
-      <img src="https://cdn.phototourl.com/member/2026-11-20-4bd5b4b7-a5f0-4751-9220-3f901ef686ec.jpg" alt="Mora Bot" loading="lazy">
-      <div><b>تجميع نقاط · Mora Bot</b><span>رصيدك: <span id="sbal">0</span> Mora Money</span></div>
-    </button>
-  </section>
-
-  <section id="media">
-    <h2><svg class="i"><use href="#globe"/></svg> Mora Media</h2>
-    <p class="sub">كل حسابات Mora في مكان واحد.</p>
-    <button class="card ptcard" id="mmopen" type="button" aria-label="فتح صفحة Mora Media">
-      <img src="https://cdn.imagetourls.com/uploads/tyImg/DFEjvs2X.jpg" alt="Mora Media" loading="lazy">
-      <div><b>Mora Media</b><span>اضغط لفتح كل الحسابات</span></div>
-    </button>
-  </section>
-
   <section id="tips">
     <h2><svg class="i"><use href="#bolt"/></svg> نصائح سريعة</h2>
     <p class="sub">حاجات بسيطة بتفرق في دقة الإيم.</p>
@@ -324,18 +305,6 @@ a.mm-row:hover,a.mm-row:focus-visible{transform:translateY(-3px);border-color:#f
   </div>
 </footer>
 <div id="toast" role="status"></div>
-
-<div id="pts" role="dialog" aria-modal="true" aria-label="تجميع نقاط Mora Bot">
-  <div class="dwrap">
-    <button class="out dback" id="pback" type="button">← رجوع للموقع</button>
-    <img class="botimg" src="https://cdn.phototourl.com/member/2026-11-20-4bd5b4b7-a5f0-4751-9220-3f901ef686ec.jpg" alt="Mora Bot">
-    <h2><svg class="i"><use href="#coin"/></svg> Mora Bot</h2>
-    <div class="bal"><b id="pbal">0</b><span>Mora Money</span></div>
-    <button class="btn" id="pbtn" type="button" style="width:100%;justify-content:center"><svg class="i"><use href="#coin"/></svg> <span id="pbt">اضغط لجمع عملة</span></button>
-    <div class="cbar"><i id="pbar"></i></div>
-    <p class="note"><svg class="i"><use href="#info"/></svg><span>كل ضغطة بتديك 1 Mora Money. لازم تستنى ثانيتين بين كل ضغطة والتانية. رصيدك بيتحفظ على جهازك.</span></p>
-  </div>
-</div>
 
 <div id="mm" dir="ltr" lang="en" role="dialog" aria-modal="true" aria-label="Mora Media">
   <div class="mm-load" id="mmload" role="status" aria-label="Loading">
@@ -367,7 +336,7 @@ a.mm-row:hover,a.mm-row:focus-visible{transform:translateY(-3px);border-color:#f
         <span class="mm-txt"><b>Website</b><small>headff.opik.net</small></span>
         <span class="mm-go">Visit</span>
       </a></li>
-      <li><a class="mm-row" href="https://discord.gg/Hp8cqWsJ" target="_blank" rel="noopener">
+      <li><a class="mm-row" href="https://discord.gg/Z5NXu9jDRv" target="_blank" rel="noopener">
         <span class="mm-ico"><svg class="i"><use href="#users"/></svg></span>
         <span class="mm-txt"><b>Discord</b><small>Join the server</small></span>
         <span class="mm-go">Join</span>
@@ -471,28 +440,36 @@ document.getElementById('copy').addEventListener('click',async()=>{
   try{await navigator.clipboard.writeText(txt);toast('تم نسخ الحساسية')}
   catch(e){const t=document.createElement('textarea');t.value=txt;document.body.appendChild(t);t.select();try{document.execCommand('copy');toast('تم نسخ الحساسية')}catch(_){toast('تعذّر النسخ')}t.remove()}
 });
-/* قفل المولّد: 50 عملة للفتح الأول، و10 عملات عند تغيير نوع التليفون */
-const COST_FIRST=50,COST_CHANGE=10;
+
+/* نظام رصيد الحساسية (50 عملة للفتح الأول، و10 عملات عند تغيير نوع التليفون) */
+const COST_FIRST=50,COST_CHANGE=10,KEY='hff_mm';
 let mmBal=0,paidDev='';
-try{mmBal=parseInt(localStorage.getItem('hff_mm'),10)||0;paidDev=localStorage.getItem('hff_dev')||''}catch(_){}
+try{mmBal=parseInt(localStorage.getItem(KEY),10)||0;paidDev=localStorage.getItem('hff_dev')||''}catch(_){}
 const gcost=()=>paidDev?COST_CHANGE:COST_FIRST;
 function locked(){return S.dev!==paidDev}
+function paintBal(){
+  const fm=v=>v.toLocaleString('en-US');
+  const hb=document.getElementById('hbal');
+  if(hb)hb.textContent=fm(mmBal);
+}
 function applyGate(){
   const c=rows.closest('.card'),l=locked(),cost=gcost(),ok=mmBal>=cost,$g=id=>document.getElementById(id);
+  paintBal();
   c.classList.toggle('gated',l);
   $g('copy').disabled=l||c.classList.contains('loading');
   $g('gtitle').textContent=paidDev?'غيّرت نوع التليفون':'مولّد الحساسية مقفول';
   $g('gdesc').textContent=(paidDev?'فتح حساسية تليفون جديد بيتكلف ':'فتح الحساسية بيتكلف ')+cost+' عملة Mora Money. العملات بتتسحب من رصيدك لما تدفع.';
   $g('gnum').textContent='رصيدك: '+mmBal+' / '+cost;
   $g('gbar').style.width=Math.min(100,mmBal/cost*100)+'%';
-  $g('gpayt').textContent=ok?'ادفع '+cost+' عملة وافتح':'اجمع عملات (ناقصك '+(cost-mmBal)+')';
+  $g('gpayt').textContent=ok?'ادفع '+cost+' عملة وافتح':'رصيدك غير كافٍ (ناقصك '+(cost-mmBal)+')';
 }
-window.hffGate=n=>{mmBal=n;applyGate()};
 document.getElementById('gpay').addEventListener('click',()=>{
   const cost=gcost();
-  if(mmBal<cost){document.getElementById('ptopen').click();return}
-  if(!window.hffSpend||!window.hffSpend(cost))return;
-  paidDev=S.dev;try{localStorage.setItem('hff_dev',paidDev)}catch(_){}
+  if(mmBal<cost){toast('رصيدك غير كافٍ لفتح الحساسية');return}
+  mmBal-=cost;
+  try{localStorage.setItem(KEY,String(mmBal))}catch(_){}
+  paidDev=S.dev;
+  try{localStorage.setItem('hff_dev',paidDev)}catch(_){}
   toast('تم سحب '+cost+' عملة وفتح الحساسية');
   applyGate();run();
 });
@@ -532,37 +509,6 @@ buildSelect();run();
     const num=['20','1043','277835'].join('');
     const msg=sel>=0?'مرحبا Mora Store، أريد شحن '+fm(PK[sel][0])+' جوهرة بسعر '+fm(PK[sel][1])+' ج (الدفع عن طريق فودافون كاش)':'مرحبا Mora Store، أريد شحن جواهر (الدفع عن طريق فودافون كاش)';
     window.open('https://wa.me/'+num+'?text='+encodeURIComponent(msg),'_blank','noopener');
-  });
-})();
-</script>
-
-<script>
-/* Mora Bot - Mora Money */
-(function(){
-  const $=id=>document.getElementById(id);
-  const KEY='hff_mm',WAIT=2000;
-  let n=0;
-  try{n=parseInt(localStorage.getItem(KEY),10)||0}catch(_){}
-  const fm=v=>v.toLocaleString('en-US');
-  function paint(){['hbal','sbal','pbal'].forEach(id=>$(id).textContent=fm(n));if(window.hffGate)window.hffGate(n)}
-  paint();
-  window.hffSpend=c=>{if(n<c)return false;n-=c;try{localStorage.setItem(KEY,String(n))}catch(_){}paint();return true};
-  const P=$('pts'),B=$('pbtn'),T=$('pbt'),BAR=$('pbar');
-  $('ptopen').addEventListener('click',()=>{P.classList.add('on');document.body.style.overflow='hidden';P.scrollTop=0});
-  $('pback').addEventListener('click',()=>{P.classList.remove('on');document.body.style.overflow=''});
-  B.addEventListener('click',()=>{
-    if(B.disabled)return;
-    n++;try{localStorage.setItem(KEY,String(n))}catch(_){}
-    paint();B.disabled=true;
-    BAR.style.transition='none';BAR.style.width='0';void BAR.offsetWidth;
-    BAR.style.transition='width '+WAIT+'ms linear';BAR.style.width='100%';
-    let left=WAIT/1000;T.textContent='+1 Mora Money · استنى '+left+' ثانية';
-    const iv=setInterval(()=>{
-      left--;
-      if(left>0){T.textContent='+1 Mora Money · استنى '+left+' ثانية';return}
-      clearInterval(iv);B.disabled=false;T.textContent='اضغط لجمع عملة';
-      BAR.style.transition='none';BAR.style.width='0';
-    },1000);
   });
 })();
 </script>
