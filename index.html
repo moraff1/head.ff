@@ -26,9 +26,9 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rg
 .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.25rem;letter-spacing:.5px}
 .brand img{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid var(--blood);box-shadow:0 0 14px rgba(229,25,43,.6)}
-.nav nav{display:flex;gap:18px;font-weight:600;color:var(--mute);font-size:.95rem}
+.nav nav{display:flex;gap:22px;font-weight:600;color:var(--mute)}
 .nav nav a:hover{color:var(--bone)}
-@media(max-width:740px){.nav nav{display:none}}
+@media(max-width:640px){.nav nav{display:none}}
 .mm-badge{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:.9rem;border:1.5px solid var(--violet);border-radius:99px;padding:4px 12px;background:#0d0305}
 .mm-badge svg{color:var(--violet)}
 .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center;padding:56px 0 40px}
@@ -82,30 +82,6 @@ footer .own em{font-style:normal;color:var(--blood)}
 .srch{position:relative}.srch svg{position:absolute;inset-inline-start:12px;top:50%;transform:translateY(-50%);color:var(--violet);pointer-events:none}
 .srch input{width:100%;font:700 1rem 'Cairo',sans-serif;color:var(--bone);background:#0d0305;border:1.5px solid var(--edge);border-radius:10px;padding:12px 14px;padding-inline-start:40px}.srch input:focus{border-color:var(--blood);outline:0}
 .cnt{display:block;color:var(--mute);margin-top:6px;font-size:.85rem}
-
-/* ===== Symbols & Emblems Section ===== */
-.sym-top{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}
-@media(max-width:680px){.sym-top{grid-template-columns:1fr}}
-.sym-cats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
-.sym-cats button{font:700 .9rem 'Cairo',sans-serif;color:var(--mute);background:#0d0305;border:1.5px solid var(--edge);border-radius:99px;padding:7px 14px;cursor:pointer;transition:.15s}
-.sym-cats button:hover{color:var(--bone);border-color:var(--blood)}
-.sym-cats button[aria-pressed=true]{color:#fff;border-color:var(--blood);background:linear-gradient(135deg,#4a0a14,#2a0618);box-shadow:0 0 12px rgba(229,25,43,.35)}
-.sym-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;background:#0d0305;border:1px solid var(--edge);border-radius:12px;padding:10px 14px;margin-bottom:16px;font-size:.9rem}
-.sym-bar b{color:var(--blood)}
-.sym-presets{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-bottom:18px}
-.sym-pre{font:700 .98rem 'Cairo',Tahoma,sans-serif;color:var(--bone);background:#0d0305;border:1.5px solid var(--edge);border-radius:12px;padding:12px 14px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:center;transition:.15s;direction:ltr}
-.sym-pre:hover{border-color:var(--blood);background:#1b070c;transform:translateY(-2px);box-shadow:0 0 16px rgba(229,25,43,.28)}
-.sym-pre span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.sym-pre small{font:700 .75rem 'Cairo',sans-serif;color:var(--violet);background:#1a0715;border:1px solid rgba(168,85,247,.35);padding:2px 8px;border-radius:99px;flex:none}
-.sym-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:8px;max-height:540px;overflow-y:auto;padding:4px}
-.sym-grid::-webkit-scrollbar{width:8px}
-.sym-grid::-webkit-scrollbar-track{background:#0d0305;border-radius:99px}
-.sym-grid::-webkit-scrollbar-thumb{background:var(--edge);border-radius:99px}
-.sym-grid::-webkit-scrollbar-thumb:hover{background:var(--blood)}
-.sym-cell{aspect-ratio:1;font:700 1.45rem 'Cairo',Tahoma,'Segoe UI Symbol','Noto Sans Symbols','Noto Sans Symbols 2',sans-serif;color:var(--bone);background:#0d0305;border:1.5px solid var(--edge);border-radius:12px;cursor:pointer;display:grid;place-items:center;transition:.12s;user-select:none}
-.sym-cell:hover{border-color:var(--blood);color:#fff;background:linear-gradient(135deg,#4a0a14,#2a0618);transform:scale(1.08);box-shadow:0 0 14px rgba(229,25,43,.45);z-index:2}
-.sym-cell:active{transform:scale(.95)}
-.sym-more{margin-top:16px;text-align:center}
 
 /* ===== Mora Store ===== */
 .shop{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
@@ -231,12 +207,11 @@ a.mm-row:hover,a.mm-row:focus-visible{transform:translateY(-3px);border-color:#f
 <symbol id="flame" viewBox="0 0 24 24"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-4-1-6 1-10z"/></symbol>
 <symbol id="cube" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></symbol>
 <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
-<symbol id="spark" viewBox="0 0 24 24"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></symbol>
 </svg>
 
 <header><div class="wrap nav">
   <a class="brand" href="#top"><img src="https://cdn.imagetourls.com/uploads/tyImg/DFEjvs2X.jpg" alt="HEAD FF"> HEAD FF</a>
-  <nav><a href="#media">Mora Media</a><a href="#video">شرح الموقع</a><a href="#gen">مولّد الحساسية</a><a href="#symbols">رموز وشعارات</a><a href="#store">متجر Mora Store</a><a href="#tips">نصائح</a></nav>
+  <nav><a href="#media">Mora Media</a><a href="#video">شرح الموقع</a><a href="#gen">مولّد الحساسية</a><a href="#store">متجر Mora Store</a><a href="#tips">نصائح</a></nav>
   <span class="mm-badge"><svg class="i"><use href="#coin"/></svg><span id="hbal">0</span> Mora Money</span>
 </div></header>
 
@@ -246,7 +221,7 @@ a.mm-row:hover,a.mm-row:focus-visible{transform:translateY(-3px);border-color:#f
       <h1>HEAD <span>FF</span></h1>
       <p>حساسيات فري فاير جاهزة للتجربة، مظبوطة على جهازك وأسلوب لعبك.</p>
       <a class="btn" href="#gen"><svg class="i"><use href="#target"/></svg> جهّز حساسيتك</a>
-      <a class="btn ghost" href="#symbols"><svg class="i"><use href="#spark"/></svg> رموز وشعارات</a>
+      <a class="btn ghost" href="#tips"><svg class="i"><use href="#bolt"/></svg> نصائح</a>
     </div>
     <div class="logo-box"><img fetchpriority="high" decoding="async" src="https://cdn.imagetourls.com/uploads/tyImg/DFEjvs2X.jpg" alt="HEAD FF"></div>
   </div>
@@ -299,50 +274,6 @@ a.mm-row:hover,a.mm-row:focus-visible{transform:translateY(-3px);border-color:#f
         <div class="dpi" id="dpi"><svg class="i"><use href="#cpu"/></svg><span></span></div>
         <div class="loader" id="loader"><div class="spin"></div><b id="lmsg">جاري التحميل</b><div class="lbar"><i></i></div></div><div id="rows"></div>
         <p class="note"><svg class="i"><use href="#info"/></svg><span>الأرقام نقطة بداية. اختبرها في التدريب وعدّل 3 إلى 5 درجات حسب راحتك.</span></p>
-      </div>
-    </div>
-  </section>
-
-  <section id="symbols">
-    <h2><svg class="i"><use href="#spark"/></svg> رموز وشعارات فري فاير</h2>
-    <p class="sub">أكبر مكتبة رموز وشعارات جاهزة بدون إيموجي لأسماء الكلانات والبروفايل. اضغط على أي رمز لنسخه فوراً.</p>
-    <div class="card">
-      <div class="sym-top">
-        <div>
-          <label for="symName" style="display:block;font-weight:800;margin-bottom:6px">اكتب اسمك أو اسم الكلان لتطبيقه على الشعارات</label>
-          <div class="srch"><svg class="i"><use href="#flame"/></svg><input id="symName" type="text" value="MORA FF" placeholder="اكتب اسمك هنا مثل: MORA FF" autocomplete="off"></div>
-        </div>
-        <div>
-          <label for="symCode" style="display:block;font-weight:800;margin-bottom:6px">ابحث بكود أو حرف أو انتقل سريعاً</label>
-          <div class="srch"><svg class="i"><use href="#search"/></svg><input id="symCode" type="search" placeholder="مثال: □ أو 25A0 أو ★" autocomplete="off"></div>
-        </div>
-      </div>
-
-      <div class="sym-cats" id="symCats">
-        <button type="button" aria-pressed="true" data-cat="all">الكل (آلاف الرموز)</button>
-        <button type="button" aria-pressed="false" data-cat="clans">شعارات كلانات جاهزة</button>
-        <button type="button" aria-pressed="false" data-cat="shapes">مربعات وأشكال هندسية</button>
-        <button type="button" aria-pressed="false" data-cat="arrows">أسهم ومؤشرات</button>
-        <button type="button" aria-pressed="false" data-cat="stars">نجوم وزخارف</button>
-        <button type="button" aria-pressed="false" data-cat="alpha">حروف وأرقام مزخرفة</button>
-        <button type="button" aria-pressed="false" data-cat="boxes">إطارات وخطوط</button>
-        <button type="button" aria-pressed="false" data-cat="tech">رموز تقنية ورياضية</button>
-        <button type="button" aria-pressed="false" data-cat="ancient">نقوش ورموز نادرة</button>
-      </div>
-
-      <div class="sym-bar">
-        <span>المعروض حالياً: <b id="symShown">0</b> من إجمالي <b id="symTotal">0</b> رمز</span>
-        <span>اضغط على أي رمز أو شعار للنسخ الفوري</span>
-      </div>
-
-      <div id="symClanWrap">
-        <div class="sym-presets" id="symPresets"></div>
-      </div>
-
-      <div class="sym-grid" id="symGrid" aria-label="شبكة الرموز"></div>
-
-      <div class="sym-more" id="symMoreWrap">
-        <button class="btn" id="symMore" type="button"><svg class="i"><use href="#bolt"/></svg> عرض +1,000 رمز إضافي</button>
       </div>
     </div>
   </section>
@@ -525,22 +456,12 @@ document.querySelectorAll('.seg[data-k="st"]').forEach(g=>g.addEventListener('cl
   S.st=b.dataset.v;run();
 }));
 function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('on');setTimeout(()=>el.classList.remove('on'),1800)}
-function copyText(txt,msg){
-  if(navigator.clipboard&&navigator.clipboard.writeText){
-    navigator.clipboard.writeText(txt).then(()=>toast(msg),()=>fbCopy(txt,msg));
-  }else{fbCopy(txt,msg)}
-}
-function fbCopy(txt,msg){
-  const t=document.createElement('textarea');t.value=txt;t.style.cssText='position:fixed;opacity:0';
-  document.body.appendChild(t);t.select();
-  try{document.execCommand('copy');toast(msg)}catch(_){toast('تعذّر النسخ')}
-  t.remove();
-}
-document.getElementById('copy').addEventListener('click',()=>{
+document.getElementById('copy').addEventListener('click',async()=>{
   if(locked()){toast('افتح الحساسية الأول');return}
   const v=vals();
   const txt='HEAD FF | MORA FF\n'+N.map((n,i)=>n+': '+v[i]).join('\n')+'\n'+dpi();
-  copyText(txt,'تم نسخ الحساسية');
+  try{await navigator.clipboard.writeText(txt);toast('تم نسخ الحساسية')}
+  catch(e){const t=document.createElement('textarea');t.value=txt;document.body.appendChild(t);t.select();try{document.execCommand('copy');toast('تم نسخ الحساسية')}catch(_){toast('تعذّر النسخ')}t.remove()}
 });
 
 /* نظام رصيد الحساسية (50 عملة للفتح الأول، و10 عملات عند تغيير نوع التليفون) */
@@ -611,103 +532,6 @@ document.getElementById('gpay').addEventListener('click',()=>{
 });
 applyGate();
 buildSelect();run();
-</script>
-
-<script>
-/* مكتبة الرموز والشعارات غير الإيموجي (آلاف الرموز المولدة من نطاقات يونيكود) */
-(function(){
-  const RANGES={
-    shapes:[[0x25A0,0x25FF],[0x2B00,0x2B73],[0x2B76,0x2B95],[0x2B98,0x2BFF],[0x2300,0x2328],[0x2380,0x23F3]],
-    arrows:[[0x2190,0x21FF],[0x27F0,0x27FF],[0x2900,0x297F],[0x2794,0x27BE]],
-    stars:[[0x2600,0x269F],[0x2700,0x2767],[0x2720,0x274B],[0x2010,0x205E],[0x2E00,0x2E4F]],
-    alpha:[[0x2460,0x24FF],[0x2150,0x218B],[0x0391,0x03C9],[0x0410,0x044F],[0x1D00,0x1D7F],[0xA720,0xA78F]],
-    boxes:[[0x2500,0x259F],[0x2800,0x28FF]],
-    tech:[[0x2200,0x22FF],[0x2A00,0x2AFF],[0x27C0,0x27EF],[0x2980,0x29FF],[0x20A0,0x20CF],[0x2669,0x267F]],
-    ancient:[[0x16A0,0x16F8],[0x2D30,0x2D67],[0x2C80,0x2CEF],[0x1401,0x1460],[0x07C0,0x07FA],[0x2100,0x214F]]
-  };
-
-  const TEMPLATES=[
-    '꧁★ {N} ★꧂','❖═══ {N} ═══❖','『✦ {N} ✦』','【⚡ {N} ⚡】','◤✠ {N} ✠◥',
-    '༺♛ {N} ♛༻','◆◇◆ {N} ◆◇◆','メ {N} メ','乡 {N} 乡','么 {N} 么',
-    '𒆜 {N} 𒆜','★彡 {N} 彡★','╰☆☆ {N} ☆☆╯','气 {N} 气','ツ {N} ツ',
-    '▄︻デ{N}══━一','⚡〔 {N} 〕⚡','▣◈ {N} ◈▣','⚔️ {N} ⚔️','✦͙͙͙*͙*❥⃝∗⁎. {N} .⁎∗❥⃝**͙✦͙͙͙',
-    '❖ ── ✦ {N} ✦ ── ❖','『 亗 {N} 亗 』','〖 ❖ {N} ❖ 〗','♛┈⛧┈┈•༶ {N} ༶•┈┈⛧┈♛','⚡━═デ {N} デ═━⚡',
-    '▁ ▂ ▄ ▅ ▆ ▇ █ {N} █ ▇ ▆ ▅ ▄ ▂ ▁','꧁༒☬ {N} ☬༒꧂','★·.·´¯`·.·★ {N} ★·.·´¯`·.·★','◥◤ {N} ◥◤','◈◇◈ {N} ◈◇◈'
-  ];
-
-  // استبعاد محارف التحكم أو الإيموجي الملونة الشائعة
-  const SKIP=new Set([0x2614,0x2615,0x267F,0x2693,0x26A1,0x26AA,0x26AB,0x26BD,0x26BE,0x26C4,0x26C5,0x26CE,0x26D4,0x26EA,0x26F2,0x26F3,0x26F5,0x26FA,0x26FD,0x2705,0x270A,0x270B,0x2728,0x274C,0x274E,0x2753,0x2754,0x2755,0x2757,0x2795,0x2796,0x2797,0x27B0,0x27BF,0x2B1B,0x2B1C,0x2B50,0x2B55]);
-
-  const POOLS={all:[]};
-  const seenAll=new Set();
-  for(const cat in RANGES){
-    const arr=[];
-    RANGES[cat].forEach(([a,b])=>{
-      for(let cp=a;cp<=b;cp++){
-        if(SKIP.has(cp))continue;
-        const ch=String.fromCodePoint(cp);
-        arr.push({ch,cp:cp.toString(16).toUpperCase().padStart(4,'0')});
-        if(!seenAll.has(cp)){seenAll.add(cp);POOLS.all.push({ch,cp:cp.toString(16).toUpperCase().padStart(4,'0')})}
-      }
-    });
-    POOLS[cat]=arr;
-  }
-
-  let curCat='all',limit=600,qStr='';
-  const grid=document.getElementById('symGrid'),
-        presets=document.getElementById('symPresets'),
-        clanWrap=document.getElementById('symClanWrap'),
-        moreWrap=document.getElementById('symMoreWrap'),
-        shownEl=document.getElementById('symShown'),
-        totalEl=document.getElementById('symTotal');
-
-  function renderPresets(){
-    const raw=(document.getElementById('symName').value||'MORA FF').trim()||'MORA FF';
-    presets.innerHTML=TEMPLATES.map(t=>{
-      const val=t.replace('{N}',raw);
-      return `<button type="button" class="sym-pre" data-val="${val.replace(/"/g,'&quot;')}"><span>${val}</span><small>نسخ</small></button>`;
-    }).join('');
-  }
-
-  function renderGrid(){
-    clanWrap.style.display=(curCat==='all'||curCat==='clans')?'block':'none';
-    if(curCat==='clans'){
-      grid.innerHTML='';
-      moreWrap.style.display='none';
-      shownEl.textContent=TEMPLATES.length;
-      totalEl.textContent=TEMPLATES.length;
-      return;
-    }
-    const pool=POOLS[curCat]||POOLS.all;
-    const q=qStr.trim().toUpperCase();
-    const filtered=q?pool.filter(x=>x.ch===qStr.trim()||x.cp.includes(q)):pool;
-    const slice=filtered.slice(0,limit);
-    shownEl.textContent=slice.length.toLocaleString('en-US');
-    totalEl.textContent=filtered.length.toLocaleString('en-US');
-    grid.innerHTML=slice.map(x=>`<button type="button" class="sym-cell" data-val="${x.ch}" title="U+${x.cp}">${x.ch}</button>`).join('');
-    moreWrap.style.display=slice.length<filtered.length?'block':'none';
-  }
-
-  document.getElementById('symCats').addEventListener('click',e=>{
-    const b=e.target.closest('button');if(!b)return;
-    document.querySelectorAll('#symCats button').forEach(x=>x.setAttribute('aria-pressed',x===b));
-    curCat=b.dataset.cat;limit=600;renderGrid();
-  });
-
-  document.getElementById('symName').addEventListener('input',renderPresets);
-  document.getElementById('symCode').addEventListener('input',e=>{qStr=e.target.value;limit=600;renderGrid()});
-  document.getElementById('symMore').addEventListener('click',()=>{limit+=1000;renderGrid()});
-
-  document.getElementById('symbols').addEventListener('click',e=>{
-    const item=e.target.closest('[data-val]');
-    if(!item)return;
-    const v=item.dataset.val;
-    copyText(v,'تم النسخ: '+v);
-  });
-
-  renderPresets();
-  renderGrid();
-})();
 </script>
 
 <script>
